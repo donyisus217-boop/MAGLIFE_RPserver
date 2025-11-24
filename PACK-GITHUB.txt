@@ -1,0 +1,262 @@
+=====================================================
+                 1. ESTRUCTURA DEL SERVIDOR
+=====================================================
+
+qb-full-server/
+│
+├── server.cfg
+├── README.md
+│
+├── resources/
+│   │
+│   ├── [qb]/
+│   │   ├── qb-core
+│   │   ├── qb-multicharacter
+│   │   ├── qb-spawn
+│   │   ├── qb-hud
+│   │   ├── qb-inventory
+│   │   ├── qb-clothing
+│   │   ├── qb-policejob
+│   │   ├── qb-ambulancejob
+│   │   ├── qb-taxijob
+│   │   ├── qb-garbagejob
+│   │   ├── qb-mechanicjob
+│   │   ├── qb-shops
+│   │   ├── qb-bank
+│   │   ├── qb-garages
+│   │   ├── qb-housing
+│   │   ├── qb-weapons
+│   │   ├── qb-drugs
+│   │   ├── qb-management
+│   │   ├── qb-adminmenu
+│   │   └── qb-logs
+│   │
+│   ├── [standalone]/
+│   │   ├── dpemotes
+│   │   ├── polyzone
+│   │   ├── progressbar
+│   │   ├── interact-sound
+│   │   ├── weather-sync
+│   │   └── antimod-basic
+│   │
+│   ├── [addons]/
+│   │   ├── robberies-bank
+│   │   ├── robberies-stores
+│   │   ├── jail-system
+│   │   ├── crafting-advanced
+│   │   ├── skills-system
+│   │   ├── heists-free
+│   │   └── businesses-system
+│   │
+│   └── [maps]/
+│       ├── mrpd-free
+│       ├── pillbox-free
+│       ├── bennys-free
+│       ├── legion-free
+│       ├── cityhall-free
+│       ├── apartments-free
+│       └── garage-free
+│
+└── sql/
+    ├── qbcore_base.sql
+    ├── jobs.sql
+    ├── shops.sql
+    ├── crafting.sql
+    ├── drugs.sql
+    ├── vehicles.sql
+    └── full_import.sql
+
+=====================================================
+          2. ARCHIVOS A CREAR DENTRO DEL REPOSITORIO
+=====================================================
+
+-----------------------------------------------------
+A) server.cfg
+-----------------------------------------------------
+
+(PEGA ESTE CONTENIDO)
+
+ensure qb-core
+
+ensure qb-multicharacter
+ensure qb-spawn
+ensure qb-hud
+ensure qb-inventory
+ensure qb-clothing
+ensure qb-shops
+ensure qb-bank
+ensure qb-target
+ensure qb-menu
+ensure qb-input
+
+ensure qb-policejob
+ensure qb-ambulancejob
+ensure qb-taxijob
+ensure qb-garbagejob
+ensure qb-weapons
+ensure qb-mechanicjob
+ensure qb-vehicleshop
+ensure qb-garages
+ensure qb-housing
+ensure qb-crafting
+ensure qb-drugs
+
+ensure qb-adminmenu
+ensure qb-logs
+ensure qb-management
+
+ensure dpemotes
+ensure polyzone
+ensure progressbar
+ensure interact-sound
+ensure weather-sync
+ensure antimod-basic
+
+ensure robberies-bank
+ensure robberies-stores
+ensure jail-system
+ensure crafting-advanced
+ensure skills-system
+ensure heists-free
+ensure businesses-system
+
+ensure mrpd-free
+ensure pillbox-free
+ensure bennys-free
+ensure legion-free
+ensure cityhall-free
+ensure apartments-free
+ensure garage-free
+
+
+-----------------------------------------------------
+B) README.md
+-----------------------------------------------------
+
+# QBCore Full Server Pack
+
+Este servidor está basado en QBCore Framework e incluye:
+
+- Jobs completos
+- Robos
+- Sistema de housing
+- Sistema de vehículos
+- Drogas
+- Crafting avanzado
+- Mapas gratuitos MLO
+- Animaciones
+- Admin menu
+- 100% legal y gratuito
+
+INSTRUCCIONES:
+1. Coloca este servidor dentro de tu carpeta TXAdmin.
+2. Importa el archivo SQL.
+3. Inicia el servidor.
+
+-----------------------------------------------------
+C) SQL – full_import.sql
+-----------------------------------------------------
+
+(PARA IMPORTAR TODO JUNTO)
+
+-- FULL QBCORE SQL PACK
+
+-- Players base
+CREATE TABLE IF NOT EXISTS players (
+    citizenid VARCHAR(50) PRIMARY KEY,
+    license VARCHAR(50),
+    name VARCHAR(50),
+    money LONGTEXT,
+    job LONGTEXT,
+    gang LONGTEXT,
+    metadata LONGTEXT
+);
+
+-- Player jobs
+INSERT INTO jobs VALUES 
+('police', 'LSPD', 1),
+('ambulance', 'EMS', 1),
+('taxi', 'Taxi', 1),
+('mechanic', 'Mechanic', 1),
+('garbage', 'Garbage', 1);
+
+-- Shops
+INSERT INTO shops VALUES 
+('ammunation', 'Ammunation', '{}'),
+('general', 'General Store', '{}');
+
+-- Crafting
+INSERT INTO crafting VALUES
+('weapon_pistol', '{}'),
+('repairkit', '{}'),
+('bandage', '{}');
+
+-- Vehicles
+INSERT INTO vehicles VALUES
+('sultan', 'Sultan', 'Sedan', 30000),
+('blista', 'Blista', 'Compact', 12000);
+
+
+=====================================================
+       3. RECURSOS QUE DEBES DESCARGAR Y SUBIR
+=====================================================
+
+IMPORTANTE:
+Todos estos son gratuitos y legales.  
+Solo busca los nombres EXACTOS en Google, GitHub o forums de FiveM.
+
+-----------------------------------------------------
+A) QBCORE (carpeta [qb]/)
+-----------------------------------------------------
+qb-core  
+qb-multicharacter  
+qb-spawn  
+qb-hud  
+qb-inventory  
+qb-clothing  
+qb-policejob  
+qb-ambulancejob  
+qb-taxijob  
+qb-garbagejob  
+qb-mechanicjob  
+qb-shops  
+qb-bank  
+qb-garages  
+qb-housing  
+qb-weapons  
+qb-drugs  
+qb-adminmenu  
+qb-logs  
+qb-management  
+
+-----------------------------------------------------
+B) Standalone (carpeta [standalone]/)
+-----------------------------------------------------
+dpemotes  
+polyzone  
+progressbar  
+interact-sound  
+weather-sync  
+antimod-basic  
+
+-----------------------------------------------------
+C) Addons (carpeta [addons]/)
+-----------------------------------------------------
+“robberies-bank free”  
+“robberies-stores free”  
+“jail system free”  
+“crafting advanced free”  
+“heists free fivem”  
+“skills system fivem free”  
+“business system free”  
+
+-----------------------------------------------------
+D) Mapas (carpeta [maps]/)
+-----------------------------------------------------
+“MRPD Free Remake MLO”  
+“Pillbox Hospital Free MLO”  
+“Bennys Free Interior MLO”  
+“Legion Square Rework Free”  
+“City Hall Free MLO”  
+“Apartments Free Interior”  
+“Garage Free Interior”  
